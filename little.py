@@ -1,0 +1,2 @@
+greeting="你好，世界"
+print (greeting)
