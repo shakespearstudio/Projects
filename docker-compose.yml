@@ -1,0 +1,55 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ods-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-office_design}
+      POSTGRES_USER: ${POSTGRES_USER:-ods}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-odspass}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-ods} -d $${POSTGRES_DB:-office_design}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: ods-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-ods}:${POSTGRES_PASSWORD:-odspass}@db:5432/${POSTGRES_DB:-office_design}
+      SECRET_KEY: ${SECRET_KEY:-please-change-me-to-a-long-random-string}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123456}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_TEXT_MODEL: ${GEMINI_TEXT_MODEL:-gemini-2.5-pro}
+      GEMINI_IMAGE_MODEL: ${GEMINI_IMAGE_MODEL:-gemini-3-pro-image-preview}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+      MAX_FLOORPLAN_MB: ${MAX_FLOORPLAN_MB:-20}
+      MAX_BRIEF_MB: ${MAX_BRIEF_MB:-20}
+    volumes:
+      - backend_storage:/app/storage
+
+  nginx:
+    build:
+      context: ./nginx
+    container_name: ods-nginx
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+
+volumes:
+  db_data:
+  backend_storage:
