@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>顶尖办公空间 AI 设计师 · Office Design Studio</title>
+  <meta name="description" content="上传空白办公空间平面图与 PDF 设计需求，由世界顶尖 AI 设计师生成高清平面设计方案。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef5ff', 100: '#d9e7ff', 200: '#b7d0ff',
+              400: '#5b8def', 500: '#3a6bd8', 600: '#2c54b0',
+              700: '#24458f', 900: '#0f1f42'
+            }
+          },
+          fontFamily: {
+            sans: ['"PingFang SC"', '"Microsoft YaHei"', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-brand-50 to-white text-slate-800 font-sans">
+  <!-- 顶部导航 -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-md">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10l9-7 9 7M5 9v11h14V9" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20v-6h6v6" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-bold text-lg leading-tight">顶尖办公空间 AI 设计师</div>
+          <div class="text-xs text-slate-500">Nano Banana 2 驱动 · 尊重原始建筑结构的平面设计生成</div>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2">
+        <a href="/admin.html" class="hidden sm:inline-flex text-sm text-slate-500 hover:text-brand-600 px-3 py-1.5 rounded-lg">管理后台</a>
+        <button id="navLogin" class="text-sm px-4 py-1.5 rounded-lg border border-slate-300 hover:border-brand-500 hover:text-brand-600">登录</button>
+        <button id="navRegister" class="text-sm px-4 py-1.5 rounded-lg bg-brand-600 text-white hover:bg-brand-700 shadow">注册</button>
+        <div id="navUser" class="hidden items-center gap-2">
+          <span class="text-sm text-slate-600" id="navUserEmail"></span>
+          <button id="navLogout" class="text-sm px-3 py-1.5 rounded-lg border border-slate-300 hover:border-rose-400 hover:text-rose-500">退出</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-7xl mx-auto px-5 pt-14 pb-8">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+          由 Gemini 2.5 Pro + Nano Banana 2 双模型驱动
+        </div>
+        <h1 class="mt-5 text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">
+          把空白平面图<br/>
+          <span class="bg-gradient-to-r from-brand-500 to-brand-700 bg-clip-text text-transparent">变成顶尖设计方案</span>
+        </h1>
+        <p class="mt-5 text-slate-600 leading-relaxed">
+          上传您的办公空间<strong>原始平面图</strong>（含不可变动的柱网、门洞、窗户）与 <strong>PDF 格式设计需求</strong>，
+          我们将以世界顶尖办公空间设计师的专业视角，为您输出在原建筑结构之上的高清平面设计图。
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button id="ctaStart" class="px-6 py-3 rounded-xl bg-brand-600 text-white font-semibold shadow-lg hover:bg-brand-700 transition">立即开始设计</button>
+          <a href="#how" class="px-6 py-3 rounded-xl border border-slate-300 hover:border-brand-500 hover:text-brand-600">了解工作流程</a>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="absolute -inset-4 bg-gradient-to-br from-brand-200 to-brand-500/30 blur-2xl rounded-3xl"></div>
+        <div class="relative rounded-3xl bg-white shadow-xl border border-slate-200 p-6">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-xl border border-dashed border-slate-300 p-4 text-center">
+              <div class="text-xs text-slate-500 mb-2">原始平面图</div>
+              <div class="h-32 rounded-lg bg-[repeating-linear-gradient(45deg,#e2e8f0_0_6px,#f8fafc_6px_12px)] flex items-center justify-center text-slate-400 text-sm">柱网 / 门窗</div>
+            </div>
+            <div class="rounded-xl border border-brand-200 p-4 text-center bg-brand-50">
+              <div class="text-xs text-brand-700 mb-2">AI 设计方案</div>
+              <div class="h-32 rounded-lg bg-gradient-to-br from-brand-100 via-white to-brand-200 flex items-center justify-center text-brand-700 text-sm font-medium">功能分区 · 动线 · 家具</div>
+            </div>
+          </div>
+          <div class="mt-4 text-xs text-slate-500 text-center">基于 Nano Banana 2 · gemini-3-pro-image-preview</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工作流 -->
+  <section id="how" class="max-w-7xl mx-auto px-5 py-10">
+    <h2 class="text-2xl font-bold text-center">四步生成专业办公设计</h2>
+    <div class="mt-8 grid md:grid-cols-4 gap-5">
+      <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+        <div class="w-9 h-9 rounded-lg bg-brand-100 text-brand-700 font-bold flex items-center justify-center">1</div>
+        <div class="mt-3 font-semibold">上传平面图</div>
+        <p class="text-sm text-slate-500 mt-1">含柱网、门洞、窗户的空白原图（PNG/JPG）。</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+        <div class="w-9 h-9 rounded-lg bg-brand-100 text-brand-700 font-bold flex items-center justify-center">2</div>
+        <div class="mt-3 font-semibold">提交 PDF 需求</div>
+        <p class="text-sm text-slate-500 mt-1">工位数、会议规模、风格、特殊房间等。</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+        <div class="w-9 h-9 rounded-lg bg-brand-100 text-brand-700 font-bold flex items-center justify-center">3</div>
+        <div class="mt-3 font-semibold">AI 解读 + 设计</div>
+        <p class="text-sm text-slate-500 mt-1">Gemini 解析需求，Nano Banana 2 生成方案。</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+        <div class="w-9 h-9 rounded-lg bg-brand-100 text-brand-700 font-bold flex items-center justify-center">4</div>
+        <div class="mt-3 font-semibold">下载高清图</div>
+        <p class="text-sm text-slate-500 mt-1">4K 俯视平面设计图，随时重试优化。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 提交表单 -->
+  <section id="submit" class="max-w-5xl mx-auto px-5 py-10">
+    <div class="rounded-3xl bg-white border border-slate-200 shadow-xl p-6 md:p-10">
+      <h2 class="text-2xl font-bold">提交新项目</h2>
+      <p class="text-sm text-slate-500 mt-1">登录后即可提交。AI 将在后台生成方案，过程约 30~90 秒。</p>
+
+      <form id="projectForm" class="mt-6 space-y-5">
+        <div class="grid md:grid-cols-2 gap-5">
+          <div>
+            <label class="text-sm font-medium text-slate-700">项目名称</label>
+            <input name="title" type="text" placeholder="例如：XX 科技杭州总部 · 3 楼"
+                   class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none"/>
+          </div>
+          <div>
+            <label class="text-sm font-medium text-slate-700">风格倾向</label>
+            <input name="style_preference" type="text" placeholder="例如：极简现代 / 工业风 / 温暖办公"
+                   class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-sm font-medium text-slate-700">补充说明（可选）</label>
+          <textarea name="description" rows="3" placeholder="补充描述，例如工位数量、特殊功能房间、品牌色、预算档次等。"
+                    class="mt-1 w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none"></textarea>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <div>
+            <label class="text-sm font-medium text-slate-700">原始平面图（PNG/JPG）<span class="text-rose-500">*</span></label>
+            <label class="mt-1 flex items-center justify-center h-40 rounded-xl border-2 border-dashed border-slate-300 hover:border-brand-400 cursor-pointer transition" id="dropFloor">
+              <input type="file" name="floorplan" accept="image/*" class="hidden" required/>
+              <div class="text-center text-slate-500">
+                <div class="text-3xl">🏢</div>
+                <div class="mt-2 text-sm" data-placeholder>点击或拖拽上传原始平面图</div>
+              </div>
+            </label>
+          </div>
+          <div>
+            <label class="text-sm font-medium text-slate-700">PDF 设计需求<span class="text-rose-500">*</span></label>
+            <label class="mt-1 flex items-center justify-center h-40 rounded-xl border-2 border-dashed border-slate-300 hover:border-brand-400 cursor-pointer transition" id="dropPdf">
+              <input type="file" name="brief_pdf" accept="application/pdf,.pdf" class="hidden" required/>
+              <div class="text-center text-slate-500">
+                <div class="text-3xl">📄</div>
+                <div class="mt-2 text-sm" data-placeholder>点击或拖拽上传 PDF 设计需求</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div id="formMsg" class="text-sm"></div>
+
+        <button id="submitBtn" type="submit"
+                class="w-full md:w-auto px-8 py-3 rounded-xl bg-brand-600 text-white font-semibold shadow hover:bg-brand-700 disabled:bg-slate-300 disabled:cursor-not-allowed">
+          提交并开始生成
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 项目列表 -->
+  <section id="myProjects" class="max-w-7xl mx-auto px-5 py-10">
+    <div class="flex items-center justify-between">
+      <h2 class="text-2xl font-bold">我的项目</h2>
+      <button id="refreshProjects" class="text-sm text-brand-600 hover:underline">刷新</button>
+    </div>
+    <div id="projectList" class="mt-5 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="col-span-full text-sm text-slate-500">请先登录以查看您的项目。</div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 mt-10 py-8 text-center text-xs text-slate-500">
+    © Office Design Studio · Powered by Gemini 2.5 Pro &amp; Nano Banana 2
+  </footer>
+
+  <!-- 登录 / 注册 弹窗 -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm items-center justify-center">
+    <div class="w-[92%] max-w-md bg-white rounded-2xl p-6 shadow-2xl">
+      <div class="flex gap-2 mb-4">
+        <button data-tab="login" class="tab-btn flex-1 py-2 rounded-lg bg-brand-600 text-white font-semibold">登录</button>
+        <button data-tab="register" class="tab-btn flex-1 py-2 rounded-lg bg-slate-100 text-slate-600 font-semibold">注册</button>
+      </div>
+      <form id="authForm" class="space-y-3">
+        <input name="full_name" id="authFullName" type="text" placeholder="姓名（仅注册需要）"
+               class="hidden w-full px-4 py-2.5 rounded-xl border border-slate-300 outline-none focus:border-brand-500"/>
+        <input name="email" type="email" required placeholder="邮箱"
+               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 outline-none focus:border-brand-500"/>
+        <input name="password" type="password" required minlength="6" placeholder="密码（至少 6 位）"
+               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 outline-none focus:border-brand-500"/>
+        <div id="authMsg" class="text-sm text-rose-500"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-700">提交</button>
+        <button type="button" id="authClose" class="w-full py-2 text-sm text-slate-500 hover:text-slate-700">取消</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 项目详情 弹窗 -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-5xl max-h-[92vh] overflow-auto bg-white rounded-2xl shadow-2xl">
+      <div class="p-5 flex items-center justify-between border-b">
+        <div>
+          <div id="detailTitle" class="font-bold text-lg"></div>
+          <div id="detailStatus" class="text-xs mt-1"></div>
+        </div>
+        <button id="detailClose" class="text-slate-500 hover:text-slate-700">关闭</button>
+      </div>
+      <div id="detailBody" class="p-5"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
